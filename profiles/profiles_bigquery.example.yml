@@ -1,0 +1,33 @@
+# Esempio di profilo per BigQuery. NON e' attivo: dbt legge solo "profiles.yml".
+# Per usarlo: installa l'adapter (pip install dbt-bigquery), copia il blocco in profiles.yml
+# e sostituisci i valori segnaposto.
+#
+# Mappatura dei termini: database = project GCP, schema = dataset.
+poc:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth                       # login personale: gcloud auth application-default login
+      project: il-tuo-progetto-gcp
+      dataset: dbt_nome_cognome           # un dataset personale per lo sviluppo
+      location: EU
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300
+
+    prod:
+      type: bigquery
+      method: service-account             # per produzione e CI
+      project: il-tuo-progetto-gcp
+      dataset: analytics
+      location: EU
+      keyfile: C:/percorso/fuori/dal/repo/service-account.json   # mai nel repository
+      threads: 4
+
+# Nelle sources, il blocco "attach" di DuckDB non serve: i dati raw si indicano con il nome completo.
+#
+# sources:
+#   - name: jaffle_shop
+#     database: dbt-tutorial            # project GCP che contiene i dati raw
+#     schema: jaffle_shop               # dataset

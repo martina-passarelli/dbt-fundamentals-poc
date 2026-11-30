@@ -1,0 +1,17 @@
+poc:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: poc.duckdb
+      threads: 4
+      attach:
+        - path: raw.duckdb
+          alias: raw
+    prod:
+      type: duckdb
+      path: poc_prod.duckdb
+      threads: 4
+      attach:
+        - path: raw.duckdb
+          alias: raw
