@@ -1,0 +1,5 @@
+payment_method,is_card
+credit_card,true
+coupon,false
+bank_transfer,false
+gift_card,false

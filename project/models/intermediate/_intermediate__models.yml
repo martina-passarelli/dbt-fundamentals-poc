@@ -1,0 +1,34 @@
+version: 2
+
+models:
+    - name: int_customer_payments
+      description: Lifetime value of each customer, from successful payments only
+      columns:
+        - name: customer_id
+          description: Customers unique identifier
+          data_tests:
+            - unique
+            - not_null
+        - name: lifetime_value
+          description: Total of successful payments in dollars
+    - name: int_payments_with_method
+      description: Payments with method
+      data_tests:
+        - dbt_utils.unique_combination_of_columns:
+            arguments:
+              combination_of_columns: [payment_id, order_id]
+              
+      columns:
+        - name: payment_id
+          description: Payment unique identifier
+          data_tests:
+            - unique
+            - not_null
+        - name: order_id
+          description: Order identifier
+          data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('stg_jaffle_shop__orders')
+                    field: order_id

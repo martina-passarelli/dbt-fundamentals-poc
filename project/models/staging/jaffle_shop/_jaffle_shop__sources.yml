@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    description: Raw data of the Jaffle Shop application database
+    database: raw
+    schema: jaffle_shop
+    tables:
+      - name: customers
+        description: One record per customer
+      - name: orders
+        description: One record per order (including placed, shipped, completed and returned orders)
+        loaded_at_field: cast(order_date as timestamp)
+        config:
+          freshness:
+            warn_after: {count: 12, period: hour}
+            error_after: {count: 24, period: hour}

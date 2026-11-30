@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: stripe
+    description: Raw data of the Stripe payment processor
+    database: raw
+    schema: stripe
+    tables:
+      - name: payment
+        description: One record per payment attempt, successful or failed. Amount is in cents
+        loaded_at_field: cast(created as timestamp)
+        config:
+          freshness:
+            warn_after: {count: 12, period: hour}
+            error_after: {count: 24, period: hour}

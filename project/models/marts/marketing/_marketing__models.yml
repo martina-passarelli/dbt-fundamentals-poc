@@ -1,0 +1,27 @@
+version: 2
+
+models:
+    - name: dim_customers
+      description: Customers dimension table, with order history
+      columns:
+        - name: customer_id
+          description: Customers unique identifier
+          data_tests:
+            - unique
+            - not_null
+        - name: first_name
+          description: Customer first name
+        - name: last_name
+          description: Customer last name
+        - name: first_order_date
+          description: Date of the first order (null if the customer has no orders)
+        - name: most_recent_order_date
+          description: Date of the most recent order (null if the customer has no orders)
+        - name: number_of_orders
+          description: Number of orders placed by the customer (0 if none)
+          data_tests:
+            - not_null
+        - name: lifetime_value
+          description: '{{ doc("dim_customers_lifetime_value") }}'
+          data_tests:
+            - not_null

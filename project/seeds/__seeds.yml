@@ -1,0 +1,9 @@
+version: 2
+
+seeds:
+    - name: payment_methods
+      columns:
+        - name: payment_method
+          data_tests:
+            - unique
+            - not_null
